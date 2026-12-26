@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Bicoquette : un visiteur peut déposer une commande, des photos ou une rétractation.
+// Il ne peut rien lire, rien modifier, rien effacer. Vous lisez tout dans la console Firebase.
+service cloud.firestore {
+  match /databases/{base}/documents {
+
+    function texte(v, max) { return v is string && v.size() <= max; }
+    function plein(v, max) { return texte(v, max) && v.size() > 0; }
+    function courriel(v) { return plein(v, 120) && v.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$'); }
+    function d() { return request.resource.data; }
+
+    match /commandes/{id} {
+      allow create: if id.matches('^BQ-[A-Z2-9]{10}$')
+        && d().keys().hasAll(['formule', 'prix', 'statut', 'email', 'adresse', 'batiments', 'le'])
+        && d().keys().hasOnly(['formule', 'prix', 'statut', 'email', 'adresse', 'x', 'y', 'batiments',
+             'pans', 'hauteur', 'surface', 'nettete', 'facade', 'toit', 'mot', 'remarque', 'cgv', 'renonce', 'le'])
+        && ((d().formule == 'silhouette' && d().prix == 19) || (d().formule == 'portrait' && d().prix == 49))
+        && d().statut in ['precommande', 'a-payer']
+        && courriel(d().email)
+        && plein(d().adresse, 200)
+        && d().batiments is list && d().batiments.size() <= 4
+        && texte(d().get('facade', ''), 40) && texte(d().get('toit', ''), 40)
+        && texte(d().get('mot', ''), 32) && texte(d().get('remarque', ''), 600)
+        && plein(d().le, 30);
+      allow read, update, delete: if false;
+
+      match /photos/{n} {
+        allow create: if n.matches('^[0-9]{1,2}$')
+          && exists(/databases/$(base)/documents/commandes/$(id))
+          && d().keys().hasOnly(['image', 'nom', 'largeur', 'hauteur'])
+          && d().image is bytes && d().image.size() < 950000
+          && texte(d().nom, 80)
+          && d().largeur is int && d().hauteur is int;
+        allow read, update, delete: if false;
+      }
+    }
+
+    match /retractations/{id} {
+      allow create: if id.matches('^RT-[A-Z2-9]{10}$')
+        && d().keys().hasOnly(['nom', 'commande', 'email', 'le'])
+        && plein(d().nom, 120) && plein(d().commande, 40) && courriel(d().email) && plein(d().le, 30);
+      allow read, update, delete: if false;
+    }
+
+    match /{reste=**} { allow read, write: if false; }
+  }
+}
