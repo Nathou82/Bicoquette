@@ -1,0 +1,23 @@
+# Bicoquette
+
+> Bicoquette dresse en 3D une maison de France métropolitaine ou de Corse à partir de son adresse, avec les relevés laser et les photos aériennes de l’IGN. L’aperçu est gratuit et sans inscription.
+
+Deux formules, payées une seule fois. La Silhouette, 22,80 € TVA comprise : la maison en volumes et en couleurs, livrée en 48 heures. Le Portrait, 58,80 € TVA comprise : fenêtres, volets et portes ajoutés d’après les photos du client, livré en 7 jours. Chaque commande comprend une page privée à partager, la réalité augmentée, une vidéo, des images et les fichiers STL et 3MF à imprimer.
+
+Contact : contact@bicoquette.fr
+
+## Outils gratuits
+
+- [Voir ma maison en 3D](https://bicoquette.fr/) : l’adresse suffit, la maison se dresse en quelques secondes.
+- [Votre maison vue du ciel](https://bicoquette.fr/voir-ma-maison-vue-du-ciel.html) : La même vue en 1950 et aujourd’hui, côte à côte.
+- [La surface de votre toit](https://bicoquette.fr/calculer-surface-toiture.html) : Surface, pente et hauteur, à partir de l’adresse.
+- [Neuf maisons célèbres](https://bicoquette.fr/maisons-celebres-en-3d.html) : Dior, Monet, Jeanne d’Arc : elles se font tourner.
+
+## À lire
+
+- [Faire une maquette de sa maison](https://bicoquette.fr/faire-une-maquette-de-sa-maison.html) : Cinq méthodes, du carton au laser.
+- [Vider la maison de ses parents](https://bicoquette.fr/vider-la-maison-de-ses-parents.html) : Ce qu’il faut garder avant de rendre les clés.
+- [Le relevé laser expliqué](https://bicoquette.fr/lidar-hd-maison.html) : Comment un avion a mesuré votre maison.
+- [Garder la maison de famille](https://bicoquette.fr/maison-de-famille.html) : Même vendue, même transformée.
+- [Un cadeau de crémaillère](https://bicoquette.fr/cadeau-cremaillere.html) : Leur nouvelle maison, en maquette 3D.
+- [Imprimer sa maison en 3D](https://bicoquette.fr/imprimer-sa-maison-en-3d.html) : L’échelle et les réglages qui comptent.
