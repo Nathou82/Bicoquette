@@ -39,7 +39,7 @@
 /* Mêmes réglages que dans index.html */
 window.BICOQUETTE = {
   firebase: { projectId: 'bicoquettefr', apiKey: 'AIzaSyCNLG5JXiAK9MjKaXJzzL1UeS-Z3UYjLY4' },
-  paiement: { silhouette: '', portrait: '' },
+  paiement: { silhouette: 'https://buy.stripe.com/5kQ7sM97D0bN6hT17Yg7e00', portrait: 'https://buy.stripe.com/14A6oI0B79Mnay9eYOg7e01' },
   email: 'contact@bicoquette.fr'
 };
 </script><script type="module">(()=>{var d=()=>window.BICOQUETTE||{},h=e=>e==null?{nullValue:null}:typeof e=="string"?{stringValue:e}:typeof e=="boolean"?{booleanValue:e}:typeof e=="number"?Number.isInteger(e)?{integerValue:String(e)}:{doubleValue:e}:e.octets?{bytesValue:e.octets}:Array.isArray(e)?{arrayValue:{values:e.map(h)}}:{mapValue:{fields:f(e)}},f=e=>Object.fromEntries(Object.entries(e).filter(([,t])=>t!==void 0).map(([t,n])=>[t,h(n)])),g=()=>!!(d().firebase?.projectId&&d().firebase?.apiKey);var m=()=>d().email||"contact@bicoquette.fr";async function b(e,t,n){let r=d().firebase,o=await fetch(`https://firestore.googleapis.com/v1/projects/${r.projectId}/databases/(default)/documents/${e}?documentId=${t}&key=${r.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f(n)})});if(!o.ok)throw new Error("depot-"+o.status)}var y=(e,t)=>`mailto:${m()}?subject=${encodeURIComponent(e)}&body=${encodeURIComponent(t.filter(Boolean).join(`

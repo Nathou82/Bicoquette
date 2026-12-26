@@ -23,13 +23,13 @@ Les commandes arrivent dans la collection `commandes`, les photos dans `commande
 
 ## 3. Paiement (Stripe)
 
-1. Créez deux liens de paiement : Silhouette 19 €, Portrait 49 €.
+1. Créez deux liens de paiement : Silhouette 19 €, Portrait 49 €. Désactivez l'option Managed Payments et le calcul automatique des taxes : sinon Stripe ajoute 20 % de TVA au prix affiché sur le site.
 2. Après paiement, redirection vers `https://bicoquette.fr/merci.html`.
 3. Collez les deux liens dans le bloc `RÉGLAGES` de `index.html`.
 
 Tant qu'ils sont vides, le site prend des précommandes sans paiement.
 Une commande `a-payer` n'est à fabriquer que si le paiement apparaît dans Stripe, avec le même numéro BQ-….
-Le jour de l'ouverture, remplacez les deux `PreOrder` par `InStock` dans `index.html`.
+Dans `index.html`, les deux `InStock` annoncent à Google que la vente est ouverte. Pour revenir aux précommandes, videz les deux liens et remettez `PreOrder`.
 
 Ne mettez jamais une clé secrète Stripe (`sk_…`) dans ces fichiers.
 
