@@ -35,7 +35,6 @@ Ne mettez jamais une clé secrète Stripe (`sk_…`) dans ces fichiers.
 
 ## 4. À compléter
 
-- Les passages surlignés en jaune dans `mentions-legales.html` et `cgv.html`.
 - L'adresse contact@bicoquette.fr, à créer.
 - L'accusé de réception des rétractations, à envoyer par e-mail dès qu'une demande arrive.
 
