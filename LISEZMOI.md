@@ -28,10 +28,10 @@ Les commandes arrivent dans la collection `commandes`, les photos dans `commande
 3. Collez les deux liens dans le bloc `RÉGLAGES` de `index.html`.
 
 Si vous videz les deux liens, le site revient aux précommandes sans paiement.
-Une commande `a-payer` n'est à fabriquer que si le paiement apparaît dans Stripe, avec le même numéro BQ-….
+Une commande `a-payer` n'est à fabriquer que si le paiement apparaît dans Stripe, avec le même numéro BQ-…. Une fois relié à Stripe (étape 5), l'atelier le vérifie tout seul.
 Dans `index.html`, les deux `InStock` annoncent à Google que la vente est ouverte. Pour revenir aux précommandes, videz les deux liens et remettez `PreOrder`.
 
-Ne mettez jamais une clé secrète Stripe (`sk_…`) dans ces fichiers.
+Ne mettez jamais une clé Stripe (`sk_…` ou `rk_…`) dans ces fichiers.
 
 ## 4. À compléter
 
@@ -48,21 +48,25 @@ Mise en route, une seule fois :
 1. Firebase > Authentication > Commencer > Adresse e-mail/Mot de passe > activer.
 2. Onglet Utilisateurs > Ajouter un utilisateur : votre e-mail et un mot de passe solide.
 3. Ouvrez `atelier.html` et entrez. Il affiche les règles de sécurité déjà remplies avec votre identifiant : copiez-les dans Firestore > Règles, puis Publier. Elles remplacent celles de l'étape 2.
+4. Sur la page des commandes, cliquez sur « Relier Stripe » et suivez les trois gestes. L'atelier note alors tout seul les commandes payées, à chaque ouverture et quand vous revenez sur l'onglet. La clé demandée permet seulement de lire les paiements ; elle se colle dans l'atelier et nulle part ailleurs.
 
 Facultatif : dans Authentication > Paramètres > Actions des utilisateurs, décochez la création de comptes. Un inconnu qui créerait un compte ne verrait rien de toute façon : les règles ne connaissent que votre identifiant.
 
 Faire une Silhouette :
 
-1. Ouvrez la commande, vérifiez le paiement dans Stripe (le bouton y cherche l'e-mail du client), puis notez-la payée.
+1. Attendez que la commande soit « Payée, à faire ». Sans lien avec Stripe, ouvrez-la, vérifiez le paiement (le bouton cherche l'e-mail du client dans Stripe), puis notez-la payée.
 2. Regardez la maison sous tous les angles. Si un pan de toit est étrange, baissez « Détail du toit ». Déplacez ou enlevez les cheminées et les arbres mal placés.
 3. Onglet Livrer : créez la page, envoyez l'e-mail tout prêt, notez la commande comme livrée.
 
 Faire un Portrait, en plus :
 
-1. Onglet Façades : cliquez sur un mur, collez la photo du client en plaçant ses quatre coins, puis tirez les fenêtres par-dessus.
+0. Le client envoie ses photos sur la page qui suit le paiement, ou plus tard sur `photos.html#` suivi de son numéro de commande, depuis l'appareil de son choix. L'atelier affiche « photos attendues » tant que rien n'est arrivé, et un e-mail tout prêt les demande au client.
+1. Onglet Façades : cliquez sur un mur, collez la photo du client en plaçant ses quatre coins, puis tirez les fenêtres par-dessus. La photo est un calque : elle n'apparaît pas dans la maquette livrée.
 2. Réglez une fenêtre, puis « Même style partout ».
 3. Onglet Toit et jardin : haie, muret, allée, portail, piscine, balançoire.
 4. Une retouche demandée ? Rouvrez la commande, corrigez, puis « Mettre à jour la page du client ». Le lien ne change pas.
+
+Supprimer une commande : la corbeille au bout de sa ligne. Les photos et votre travail partent avec elle, sans retour possible. Le paiement, lui, reste dans Stripe.
 
 Les photos des clients sont à effacer trois mois après la livraison : l'atelier vous le rappelle et le fait en un clic.
 
