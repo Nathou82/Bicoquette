@@ -2,6 +2,7 @@ rules_version = '2';
 
 // Bicoquette
 // Un visiteur peut déposer une commande, des photos ou une rétractation, et ouvrir une maquette dont il a le lien.
+// Le site compte aussi ses visites, sans rien savoir du visiteur.
 // Il ne peut rien lire d'autre, rien modifier, rien effacer. Le propriétaire de l'atelier voit et modifie tout.
 service cloud.firestore {
   match /databases/{base}/documents {
@@ -56,6 +57,20 @@ service cloud.firestore {
         allow get: if secret.size() >= 20;
         allow list, create, update, delete: if proprio();
       }
+    }
+
+    // Le compteur de visites : un nombre par jour, par étape et par origine. Rien sur le visiteur.
+    // Un visiteur ne peut qu'ajouter 1, le jour même. Au-delà de 3 000 par ligne et par jour, le compte s'arrête :
+    // la base garde ainsi de la place pour les commandes.
+    match /compteurs/{cle} {
+      function duJour() {
+        let j = timestamp.date(int(cle[0:4]), int(cle[5:7]), int(cle[8:10]));
+        return j > request.time - duration.value(2, 'd') && j < request.time + duration.value(1, 'd');
+      }
+      allow create: if cle.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]_(arrivee|apercu|rate|exemple|formule|depart|paye)_(youtube|instagram|facebook|tiktok|google|moteur|ia|reddit|site|direct)$')
+        && duJour() && d().keys().hasOnly(['n']) && d().n == 1;
+      allow update: if duJour() && d().keys().hasOnly(['n']) && d().n == resource.data.n + 1 && d().n <= 3000;
+      allow read, delete: if proprio();
     }
 
     // Les brouillons de l'atelier.
