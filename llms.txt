@@ -2,7 +2,7 @@
 
 > Bicoquette dresse en 3D une maison de France métropolitaine ou de Corse à partir de son adresse, avec les relevés laser et les photos aériennes de l’IGN. L’aperçu est gratuit et sans inscription.
 
-Deux formules, payées une seule fois. La Silhouette, 22,80 € TVA comprise : la maison en volumes et en couleurs, livrée en 48 heures. Le Portrait, 58,80 € TVA comprise : fenêtres, volets et portes ajoutés d’après les photos du client, livré en 7 jours. Chaque commande comprend une page privée à partager, la réalité augmentée, une vidéo, des images et les fichiers STL et 3MF à imprimer.
+Deux formules, payées une seule fois. La Silhouette, 19 € tout compris : la maison en volumes et en couleurs, livrée en 48 heures. Le Portrait, 49 € tout compris : fenêtres, volets et portes ajoutés d’après les photos du client, livré en 7 jours. Chaque commande comprend une page privée à partager, la réalité augmentée, une vidéo, des images et les fichiers STL et 3MF à imprimer.
 
 Contact : contact@bicoquette.fr
 
@@ -21,3 +21,9 @@ Contact : contact@bicoquette.fr
 - [Garder la maison de famille](https://bicoquette.fr/maison-de-famille.html) : Même vendue, même transformée.
 - [Un cadeau de crémaillère](https://bicoquette.fr/cadeau-cremaillere.html) : Leur nouvelle maison, en maquette 3D.
 - [Imprimer sa maison en 3D](https://bicoquette.fr/imprimer-sa-maison-en-3d.html) : L’échelle et les réglages qui comptent.
+
+## English version
+
+- [Your house in France as a 3D model](https://bicoquette.fr/en/): type an address in France, the house rises in 3D from the national laser survey. Free preview, full model from €19.
+- [Old aerial photos of France](https://bicoquette.fr/en/old-aerial-photos-of-france.html): the same view in the 1950s and today, free.
+- [A gift for a house in France](https://bicoquette.fr/en/gift-for-a-house-in-france.html): how to give the model, and when to order.

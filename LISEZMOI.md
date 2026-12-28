@@ -23,7 +23,7 @@ Les commandes arrivent dans la collection `commandes`, les photos dans `commande
 
 ## 3. Paiement (Stripe)
 
-1. Vos deux liens sont déjà dans le site. Avec vos réglages Stripe, la TVA s'ajoute au prix : le client en France paie 22,80 € pour la Silhouette (19 € hors taxe) et 58,80 € pour le Portrait (49 € hors taxe). Ce sont les prix affichés partout sur le site. Si vous changez un prix ou un réglage de taxe dans Stripe, changez-le aussi sur le site : un client doit payer exactement le prix affiché.
+1. Vos deux liens sont déjà dans le site. Le client paie 19 € pour la Silhouette et 49 € pour le Portrait, sans rien de plus. Ce sont les prix affichés partout sur le site. Si vous changez un prix ou un réglage de taxe dans Stripe, changez-le aussi sur le site : un client doit payer exactement le prix affiché.
 2. Après paiement, redirection vers `https://bicoquette.fr/merci.html`.
 3. Collez les deux liens dans le bloc `RÉGLAGES` de `index.html`.
 
